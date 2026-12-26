@@ -28,6 +28,13 @@ test('mailto composes a private editor interest message without auto-submitting'
   const body = parsed.searchParams.get('body');
   for (const name of ['The Fatherless', 'Neurion', 'Age of Embers', 'The Age of Forms']) assert.ok(body.includes(name));
   assert.match(body, /kind of feedback/);
+  assert.match(body, /detail from the public description.*question/);
+  assert.match(body, /change I would suggest.*why/);
+  assert.match(body, /without fees, tips or promotion.*keep drafts private.*AI tools.*yes or no/);
+  assert.doesNotMatch(body, /Google Account|password|phone number/i);
+  assert.match(html, /href="\.\.\/\.\.\/books\/">four public book descriptions/);
+  assert.match(html, /What would you change in the description, and why/);
+  assert.match(html, /account email after approval/);
   assert.match(body, /Availability \(optional\)/);
   assert.match(html, /If your email app does not open/);
   assert.match(html, /mailto:editors@entanglementofages\.com/);
