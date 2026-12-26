@@ -13,7 +13,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/",
-      "checksum_sha256": "2139d454705674d167a455aaa12642307d36ad945745b364993da5fcce0016ee",
+      "checksum_sha256": "2c47338e3d0b968beee57ca362b150d757e3136c2618e2f7b48f04f397d3965b",
       "replacement_status": "current"
     },
     {
@@ -88,7 +88,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/news/",
-      "checksum_sha256": "0c04de5b6bed25471361e6ce39f68670e7f8358c01abfb074c19e47cd4beba5b",
+      "checksum_sha256": "e97b725fc5bd8fa09f684aabfd97f89fe6f6af842085ffcea56aaf7804ca2f8c",
       "replacement_status": "current"
     },
     {
@@ -525,7 +525,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/styles/sites-home.v1.css",
-      "checksum_sha256": "75b17fd0622c41bc9d3d692bd11a7595ce60699430fedf6cbfd7963d44100344",
+      "checksum_sha256": "51b507c1ddad28a2a6c4e518aba9cadbc143e849c80e2987cd041541b76c394d",
       "replacement_status": "current"
     },
     {

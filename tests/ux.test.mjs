@@ -97,7 +97,7 @@ test('Great Age retains both paired recurrences and the canonical public dates',
 test('readers can start directly from the hero and sample every novel from the guide', async () => {
   const home = await read('src/index.html');
   const guide = await read('src/books/index.html');
-  assert.ok(home.includes('<a class="button" href="books/the-fatherless/sample/">Read The Fatherless'));
+  assert.ok(home.includes('<a class="button" href="books/the-fatherless/sample/">Read a sample of The Fatherless'));
   assert.doesNotMatch(home, /class="book-hook"|class="thread-list"/);
   for (const slug of ['the-fatherless', 'neurion', 'age-of-embers', 'age-of-forms']) {
     assert.ok(guide.includes('href="' + slug + '/sample/"'));
@@ -118,7 +118,7 @@ test('homepage book summaries hint at Embers observation and Forms transcendence
   assert.match(html, /Age of Embers[\s\S]{0,900}solar flare[\s\S]{0,500}(reason to watch|observation)/i);
   assert.match(html, /Age of Embers[\s\S]{0,1000}observation[\s\S]{0,250}observer/i);
   assert.match(html, /The Age of Forms[\s\S]{0,900}materially abundant[\s\S]{0,500}father.{0,20}exclusion/i);
-  assert.match(html, /The Age of Forms[\s\S]{0,1100}measures[\s\S]{0,220}identity[\s\S]{0,300}form[\s\S]{0,120}final/i);
+  assert.match(html, /The Age of Forms[\s\S]{0,1100}measures his father’s worth[\s\S]{0,80}reward him/i);
   assert.doesNotMatch(html, /roots of astrology|Frequency Holders|first human consciousness|digital form|boundary no human has crossed|embodied life/i);
 });
 
