@@ -8,7 +8,7 @@ All four *Entanglement of Ages* novels have beta manuscripts; *The Age of Forms*
 
 Applications are handled privately by email; selected readers receive separate invitations and only approved readers may access private manuscripts. Do not import addresses into promotional lists or post application details in public issues. See [email-intake operations](docs/beta-editor-signup.md).
 
-The public issue is intake only. Use it to describe the kind of contribution you are interested in, relevant background, and the scope you would like to review. Do **not** post manuscript text, spoilers, unreleased canon, raw editorial feedback, private correspondence, contracts, payment details, email addresses, phone numbers, or other unnecessary personal information.
+Use private email for beta applications, including the short response to a public book description and agreement to the volunteer and confidentiality terms. Public issues cannot be used to apply. Do **not** post manuscript text, spoilers, unreleased canon, raw editorial feedback, private correspondence, contracts, payment details, email addresses, phone numbers, or other unnecessary personal information.
 
 Private manuscript access and substantive editorial work are coordinated separately. External feedback is treated as evidence rather than authority and is handled under the private project's editorial-operations rules before any resulting change becomes canon or approved public material.
 

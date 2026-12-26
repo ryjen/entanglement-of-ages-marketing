@@ -1,11 +1,13 @@
 name: Editorial or contributor interest
-description: Register interest in editing, beta reading, subject-matter review, or another contribution to Entanglement of Ages.
+description: Register interest in public contributions. For beta reading, use the private application linked below.
 title: "Editorial interest: "
 body:
   - type: markdown
     attributes:
       value: |
-        All four books have private reader manuscripts; editorial status and reader gates remain book-specific. This public issue is only for registering interest.
+        **Want to read a private draft?** [Apply by private email](https://entanglementofages.com/beta/editors/) instead of opening an issue. Please keep your application and reading notes out of public issues.
+
+        Use this issue only for public contribution enquiries.
 
         Do not include manuscript text, spoilers, unreleased canon, raw editorial feedback, private correspondence, contracts, payment details, email addresses, phone numbers, or other unnecessary personal information. Private manuscript access and substantive editorial work are coordinated separately.
 
@@ -17,7 +19,6 @@ body:
       options:
         - Developmental editing
         - Copy or line editing
-        - Beta reading
         - Continuity or canon review
         - Subject-matter or factual review
         - Sensitivity or perspective review
@@ -40,7 +41,7 @@ body:
     attributes:
       label: Area of interest
       description: Describe what you would most like to help review or improve without including spoilers or unpublished story details.
-      placeholder: For example: structural editing across the series, historical plausibility, AI/personhood themes, prose clarity, or public-site copy.
+      placeholder: "For example: structural editing across the series, historical plausibility, AI/personhood themes, prose clarity, or public-site copy."
     validations:
       required: true
 
@@ -49,5 +50,5 @@ body:
     attributes:
       label: Public/private boundary
       options:
-        - label: I understand that this public issue is intake only and that I should not post manuscript text, spoilers, unreleased canon, private feedback, or personal contact information here.
+        - label: I understand that this public issue cannot grant beta access and that I should not post manuscript text, spoilers, unreleased canon, private feedback, or personal contact information here.
           required: true
