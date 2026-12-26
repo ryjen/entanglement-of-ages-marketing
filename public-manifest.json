@@ -13,7 +13,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/",
-      "checksum_sha256": "0a9cd931e64aa78179af9b488d1073fa95d9c0a7622a605cca8c99d17a6414b7",
+      "checksum_sha256": "ff730e9a6e7cfd514326f49555ff48ce8daadf1f210d27138ad4da2a73458612",
       "replacement_status": "current"
     },
     {
@@ -43,7 +43,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/books/the-fatherless/",
-      "checksum_sha256": "638cd212fb2fa9f1347355d59c49356f02663ccb68b51f61aa0b3c06be07cdf8",
+      "checksum_sha256": "d1765adaacd0f6bd06529f10ae1ba2a87cbd8a5361ebf3c4b571fb6a4a1baa65",
       "replacement_status": "current"
     },
     {
@@ -465,7 +465,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/sitemap.xml",
-      "checksum_sha256": "82d7e7303b442660f12ef614dc218b9982b7b2227ae824e82310bb4b1caeda52",
+      "checksum_sha256": "ef2d12a474ab7f4112d0a4ae70b4da9b6fc0e0da54ea35742511c26cd473938b",
       "replacement_status": "current"
     },
     {
@@ -480,7 +480,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/books/age-of-embers/",
-      "checksum_sha256": "a41144fd15185a74495111a12a63d677921bc0c91d0bc0824dca88959dec1d44",
+      "checksum_sha256": "93debc885004afec1cd39666c5f4e5ed0dc88597ad1f9b35dcd371e644e90e37",
       "replacement_status": "current"
     },
     {
@@ -495,7 +495,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/books/neurion/",
-      "checksum_sha256": "c41c6e9b657f0998e55afcb5a54b56831fd3a9b50ea422e7c53b2d241d7cf3e3",
+      "checksum_sha256": "26bbd06c5f2898c006673fd868acc5288f30de42391bdf9381eb3c7cc59fb791",
       "replacement_status": "current"
     },
     {
@@ -510,7 +510,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/books/age-of-forms/",
-      "checksum_sha256": "10a86987b6840f77feb3bce26d5a619657dc0ed39e26c8ac22eed4fad7c32ed9",
+      "checksum_sha256": "86f243eb128b67e4fc04d50ca44a4c3a6bd48660eb24770363dfdfbb5ea1cab4",
       "replacement_status": "current"
     },
     {
@@ -556,6 +556,81 @@
       "publication_date": null,
       "canonical_url": "/beta/editors/",
       "checksum_sha256": "a1d5428d12c443e755dd0c877d503a5543902f8b936d865d0318b8f3abda2bed",
+      "replacement_status": "current"
+    },
+    {
+      "id": "style-sample-v1",
+      "path": "src/styles/sample.v1.css",
+      "title": "Sample typography",
+      "summary": "Reading layout for chapter excerpts.",
+      "content_type": "site-asset",
+      "spoiler_tier": "premise",
+      "approval_state": "approved",
+      "rights_status": "repository-authored",
+      "provenance_class": "public-native",
+      "publication_date": null,
+      "canonical_url": "/styles/sample.v1.css",
+      "checksum_sha256": "eb1ff733cc5c6505d7dbef54baf2c918fe26bb4f02cb38fe1e2574fecfee32cc",
+      "replacement_status": "current"
+    },
+    {
+      "id": "sample-the-fatherless",
+      "path": "src/books/the-fatherless/sample/index.html",
+      "title": "The Fatherless · The Republic at Supper",
+      "summary": "Read a sample of The Fatherless by Ryan Jennings, from Chapter 2, The Republic at Supper.",
+      "content_type": "excerpt",
+      "spoiler_tier": "approved-excerpt",
+      "approval_state": "approved",
+      "rights_status": "all-rights-reserved",
+      "provenance_class": "author-approved",
+      "publication_date": null,
+      "canonical_url": "/books/the-fatherless/sample/",
+      "checksum_sha256": "9e0b469213641c360efee6e6c44d5859187eaed669535a1e30efab79ac360347",
+      "replacement_status": "current"
+    },
+    {
+      "id": "sample-neurion",
+      "path": "src/books/neurion/sample/index.html",
+      "title": "Neurion · Refusal Is Not a Fault",
+      "summary": "Read a sample of Neurion by Ryan Jennings, from Chapter 2, Refusal Is Not a Fault.",
+      "content_type": "excerpt",
+      "spoiler_tier": "approved-excerpt",
+      "approval_state": "approved",
+      "rights_status": "all-rights-reserved",
+      "provenance_class": "author-approved",
+      "publication_date": null,
+      "canonical_url": "/books/neurion/sample/",
+      "checksum_sha256": "9039f879efb823e710cb56cbad965496c7bff6e94a3b6cad3d349792211835ae",
+      "replacement_status": "current"
+    },
+    {
+      "id": "sample-age-of-embers",
+      "path": "src/books/age-of-embers/sample/index.html",
+      "title": "Age of Embers · A Rule Anyone Can See",
+      "summary": "Read a sample of Age of Embers by Ryan Jennings, from Chapter 4, A Rule Anyone Can See.",
+      "content_type": "excerpt",
+      "spoiler_tier": "approved-excerpt",
+      "approval_state": "approved",
+      "rights_status": "all-rights-reserved",
+      "provenance_class": "author-approved",
+      "publication_date": null,
+      "canonical_url": "/books/age-of-embers/sample/",
+      "checksum_sha256": "2b7cc9d1f4427f720670334f138df54478a316edca98afdb94bb45bcbf9eb343",
+      "replacement_status": "current"
+    },
+    {
+      "id": "sample-age-of-forms",
+      "path": "src/books/age-of-forms/sample/index.html",
+      "title": "The Age of Forms · Unchosen",
+      "summary": "Read a sample of The Age of Forms by Ryan Jennings, from Chapter 2, Unchosen.",
+      "content_type": "excerpt",
+      "spoiler_tier": "approved-excerpt",
+      "approval_state": "approved",
+      "rights_status": "all-rights-reserved",
+      "provenance_class": "author-approved",
+      "publication_date": null,
+      "canonical_url": "/books/age-of-forms/sample/",
+      "checksum_sha256": "f5af920258d9a17e319b60eb722355e97cd8c818d03811f7b79cf9a2f9583f8b",
       "replacement_status": "current"
     }
   ]
