@@ -13,7 +13,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/",
-      "checksum_sha256": "9d3f82a3a48ebeb50af73962c00e4d7316efcdd96d8477505beb1c5c35b30f70",
+      "checksum_sha256": "2139d454705674d167a455aaa12642307d36ad945745b364993da5fcce0016ee",
       "replacement_status": "current"
     },
     {
@@ -28,7 +28,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/books/",
-      "checksum_sha256": "84f34cae9ec6364a3f3422c177e7d33f2f5429099a526d9af22bd4d3ff889eb3",
+      "checksum_sha256": "91b38230932f69052f07cbf9648821c20db778ea9dcc1b105daf0cfbe349e2b3",
       "replacement_status": "current"
     },
     {
@@ -43,7 +43,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/books/the-fatherless/",
-      "checksum_sha256": "6689dfd8ff2e17cdbe62a4a3aa70634dca9a119ea2d3ecc18c7d2740cf4d9b9d",
+      "checksum_sha256": "99a964320eb98b3562ec6992bd0b99106cf49141f1ca52f3ba3c3c1a4e115796",
       "replacement_status": "current"
     },
     {
@@ -73,7 +73,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/world/",
-      "checksum_sha256": "72aa59288e260966dc5a7b40ad7b3a35626a580c26dadda43d0540f9736601da",
+      "checksum_sha256": "418dd5246e49005684fd0ad253abf2e09584deeaaef8c7a116dabd7404889277",
       "replacement_status": "current"
     },
     {
@@ -88,7 +88,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/news/",
-      "checksum_sha256": "6fcbc20b7cde42a0d8f0763fc32cacbe6b3322d69f7572fc4dbca8004b8e8055",
+      "checksum_sha256": "0c04de5b6bed25471361e6ce39f68670e7f8358c01abfb074c19e47cd4beba5b",
       "replacement_status": "current"
     },
     {
@@ -103,7 +103,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/about/",
-      "checksum_sha256": "4bb1f83b06ffce75b3a6ad84058dc922e9ecaf2e5db926574a99dd133a816d18",
+      "checksum_sha256": "5d078f786a422eeb3970c51f9315522f32b41c8e2feb05c548b520e8df53e0c9",
       "replacement_status": "current"
     },
     {
@@ -375,7 +375,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/press/",
-      "checksum_sha256": "218a9ef912d3f49319e7057819e0a399ba2bed4cc770f6c8a32805808d71567c",
+      "checksum_sha256": "6b1887408ddf07d6716d46b396632f349c92fef829647d88b72cc47bdec850b4",
       "replacement_status": "current"
     },
     {
@@ -390,7 +390,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/adaptation/",
-      "checksum_sha256": "16a98750d7234ec8cb42aa242d80d67eafa8093ac6fa22e0753dcb932350c395",
+      "checksum_sha256": "8f8f9be743e96919b06add77b499b26e31593d800d49a4ffb301c73adad85f7a",
       "replacement_status": "current"
     },
     {
@@ -405,7 +405,7 @@
       "provenance_class": "public-native",
       "publication_date": "2026-08-08",
       "canonical_url": "/news/2026-08-08-public-trilogy-site/",
-      "checksum_sha256": "1d1536c7aa525154b22592c7071e13fab8f8efa43fbf03ab7500212e8fc4d7e8",
+      "checksum_sha256": "65b67e8ca80ba23a38e9bebd1e3d99d968f400a847ce66dbae81f83803383faf",
       "replacement_status": "current"
     },
     {
@@ -435,7 +435,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/feed.xml",
-      "checksum_sha256": "59a34b6c8a940a345e6d0ce68dc2821a341571be061775b1b2a0200751c82b70",
+      "checksum_sha256": "f9c77ced8299f4276a54d723ef4f4670c3eb2451325ea285eefc3b3981cee251",
       "replacement_status": "current"
     },
     {
@@ -465,7 +465,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/sitemap.xml",
-      "checksum_sha256": "82d7e7303b442660f12ef614dc218b9982b7b2227ae824e82310bb4b1caeda52",
+      "checksum_sha256": "ef2d12a474ab7f4112d0a4ae70b4da9b6fc0e0da54ea35742511c26cd473938b",
       "replacement_status": "current"
     },
     {
@@ -480,7 +480,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/books/age-of-embers/",
-      "checksum_sha256": "8f8e1429e8e2398a5086e7d0197b832d2fede5df2f99805d3071858cd89b1e20",
+      "checksum_sha256": "a110082b8cc3b18e7202ff2da805dcff4f418a23ddd1b31c01a42f6c37badc4e",
       "replacement_status": "current"
     },
     {
@@ -495,7 +495,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/books/neurion/",
-      "checksum_sha256": "49b07d854c70bfc98f7e72ee0f67de22c772b8a7b79cf61c0a800cfe9062ed7e",
+      "checksum_sha256": "5ef18e1f54359d3f2b5afde3ebe3f28f49e377e8dfc2e5c44c61e4e523d0f868",
       "replacement_status": "current"
     },
     {
@@ -510,7 +510,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/books/age-of-forms/",
-      "checksum_sha256": "31f22d928a5d0a404fcf5a12eb5f9e8fdc11a357cf3d4b12b900265fc55b5a8e",
+      "checksum_sha256": "43f536f1e7caf0ff91445a6dfdef0a4d075e2b198038212ac051ae2fb624d13f",
       "replacement_status": "current"
     },
     {
@@ -525,7 +525,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/styles/sites-home.v1.css",
-      "checksum_sha256": "79b0cc7bdf90582b8fda86e42e07df30c2a787de039d8a70eaf2f55057b4f72f",
+      "checksum_sha256": "75b17fd0622c41bc9d3d692bd11a7595ce60699430fedf6cbfd7963d44100344",
       "replacement_status": "current"
     },
     {
@@ -540,7 +540,7 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/beta/review/",
-      "checksum_sha256": "6c29453a4e5cf099c2b1860fac08b6780ac0163290664a0f809c7056dbfa58a4",
+      "checksum_sha256": "acd443bc4acef8a5c457eb32727800cbfe57ec51120fdd4def6381aef70fb004",
       "replacement_status": "current"
     },
     {
@@ -555,7 +555,82 @@
       "provenance_class": "public-native",
       "publication_date": null,
       "canonical_url": "/beta/editors/",
-      "checksum_sha256": "53447fd2d3770e83a783f5f2954d54ba1b765933d2b06f541327abb2d4b35f1e",
+      "checksum_sha256": "68bab5f88779f45392c0c6e5cd50e8ce11203dbefc2cd501fe29dbb224f90c68",
+      "replacement_status": "current"
+    },
+    {
+      "id": "style-sample-v1",
+      "path": "src/styles/sample.v1.css",
+      "title": "Sample typography",
+      "summary": "Reading layout for chapter excerpts.",
+      "content_type": "site-asset",
+      "spoiler_tier": "premise",
+      "approval_state": "approved",
+      "rights_status": "repository-authored",
+      "provenance_class": "public-native",
+      "publication_date": null,
+      "canonical_url": "/styles/sample.v1.css",
+      "checksum_sha256": "eb1ff733cc5c6505d7dbef54baf2c918fe26bb4f02cb38fe1e2574fecfee32cc",
+      "replacement_status": "current"
+    },
+    {
+      "id": "sample-the-fatherless",
+      "path": "src/books/the-fatherless/sample/index.html",
+      "title": "The Fatherless · The Republic at Supper",
+      "summary": "Read a sample of The Fatherless by Ryan Jennings, from Chapter 2, The Republic at Supper.",
+      "content_type": "excerpt",
+      "spoiler_tier": "approved-excerpt",
+      "approval_state": "approved",
+      "rights_status": "all-rights-reserved",
+      "provenance_class": "author-approved",
+      "publication_date": null,
+      "canonical_url": "/books/the-fatherless/sample/",
+      "checksum_sha256": "9e0b469213641c360efee6e6c44d5859187eaed669535a1e30efab79ac360347",
+      "replacement_status": "current"
+    },
+    {
+      "id": "sample-neurion",
+      "path": "src/books/neurion/sample/index.html",
+      "title": "Neurion · Refusal Is Not a Fault",
+      "summary": "Read a sample of Neurion by Ryan Jennings, from Chapter 2, Refusal Is Not a Fault.",
+      "content_type": "excerpt",
+      "spoiler_tier": "approved-excerpt",
+      "approval_state": "approved",
+      "rights_status": "all-rights-reserved",
+      "provenance_class": "author-approved",
+      "publication_date": null,
+      "canonical_url": "/books/neurion/sample/",
+      "checksum_sha256": "9039f879efb823e710cb56cbad965496c7bff6e94a3b6cad3d349792211835ae",
+      "replacement_status": "current"
+    },
+    {
+      "id": "sample-age-of-embers",
+      "path": "src/books/age-of-embers/sample/index.html",
+      "title": "Age of Embers · A Rule Anyone Can See",
+      "summary": "Read a sample of Age of Embers by Ryan Jennings, from Chapter 4, A Rule Anyone Can See.",
+      "content_type": "excerpt",
+      "spoiler_tier": "approved-excerpt",
+      "approval_state": "approved",
+      "rights_status": "all-rights-reserved",
+      "provenance_class": "author-approved",
+      "publication_date": null,
+      "canonical_url": "/books/age-of-embers/sample/",
+      "checksum_sha256": "2b7cc9d1f4427f720670334f138df54478a316edca98afdb94bb45bcbf9eb343",
+      "replacement_status": "current"
+    },
+    {
+      "id": "sample-age-of-forms",
+      "path": "src/books/age-of-forms/sample/index.html",
+      "title": "The Age of Forms · Unchosen",
+      "summary": "Read a sample of The Age of Forms by Ryan Jennings, from Chapter 2, Unchosen.",
+      "content_type": "excerpt",
+      "spoiler_tier": "approved-excerpt",
+      "approval_state": "approved",
+      "rights_status": "all-rights-reserved",
+      "provenance_class": "author-approved",
+      "publication_date": null,
+      "canonical_url": "/books/age-of-forms/sample/",
+      "checksum_sha256": "f5af920258d9a17e319b60eb722355e97cd8c818d03811f7b79cf9a2f9583f8b",
       "replacement_status": "current"
     }
   ]

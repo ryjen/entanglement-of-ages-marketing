@@ -5,8 +5,15 @@
   <id>https://entanglementofages.com/feed.xml</id>
   <link rel="self" href="https://entanglementofages.com/feed.xml"/>
   <link rel="alternate" href="https://entanglementofages.com/news/"/>
-  <updated>2026-08-09T05:15:00Z</updated>
+  <updated>2026-12-26T21:00:00Z</updated>
   <author><name>Ryan Jennings</name></author>
+  <entry>
+    <title>Read a scene from each of the four novels</title>
+    <id>https://entanglementofages.com/news/#four-samples</id>
+    <link href="https://entanglementofages.com/news/#four-samples"/>
+    <updated>2026-12-26T21:00:00Z</updated>
+    <summary>Reading samples are available for all four novels. Full manuscripts remain private.</summary>
+  </entry>
   <entry>
     <title>The trilogy has a public home</title>
     <id>https://entanglementofages.com/news/2026-08-08-public-trilogy-site/</id>

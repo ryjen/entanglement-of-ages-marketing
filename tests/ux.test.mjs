@@ -30,7 +30,7 @@ const seriesOverviewPages = [
   'src/press/index.html',
   'src/adaptation/index.html',
 ];
-const primaryNavLabels = ['The books', 'Entanglement', 'The ages', 'Editions', 'Contribute', 'News'];
+const primaryNavLabels = ['Novels', 'The Great Age', 'Updates', 'About', 'Beta Readers', 'Follow'];
 
 test('homepage carries the published Sites journey without dropping editorial and community routes', async () => {
   const html = await read('src/index.html');
@@ -41,7 +41,7 @@ test('homepage carries the published Sites journey without dropping editorial an
   assert.match(html, /styles\/sites-home\.v1\.css/);
   assert.match(css, /\.hero-art::after/);
   const stages = ['class="development"', 'id="books"', 'id="threads"', 'id="ages"',
-    'id="evolution-title"', 'id="editions"', 'id="contribute"'].map(marker => html.indexOf(marker));
+    'id="editions"', 'id="contribute"'].map(marker => html.indexOf(marker));
   assert.ok(stages.every(index => index >= 0), 'all narrative and community stages must exist');
   assert.deepEqual([...stages].sort((a, b) => a - b), stages, 'sections remain in reading order');
   assert.match(html, /github\.com\/ryjen\/entanglement-of-ages-marketing\/discussions/);
@@ -50,9 +50,9 @@ test('homepage carries the published Sites journey without dropping editorial an
   assert.doesNotMatch(html, /chatgpt\.site|https:\/\/eoa\.ryanjennin\.gs/);
 });
 
-test('homepage presents what survives the ages as four cross-cutting threads', async () => {
-  const [html, css] = await Promise.all([read('src/index.html'), read('src/styles/sites-home.v1.css')]);
-  assert.match(html, /02 \/ What survives the ages/);
+test('world page presents what survives the ages as four cross-cutting threads', async () => {
+  const [html, css] = await Promise.all([read('src/world/index.html'), read('src/styles/sites-home.v1.css')]);
+  assert.match(html, /What survives the ages/);
   assert.match(html, /The world changes[\s\S]{0,120}same pressures survive/i);
   for (const thread of ['The horror', 'The ordinary miracle', 'Sacrifice', 'The witness']) {
     assert.match(html, new RegExp(`<h3>${thread}</h3>`));
@@ -61,8 +61,8 @@ test('homepage presents what survives the ages as four cross-cutting threads', a
   assert.match(css, /@media\(max-width:640px\)/);
 });
 
-test('homepage keeps all four books legible inside the surviving threads without disclosing resolutions', async () => {
-  const html = await read('src/index.html');
+test('world page keeps all four books legible inside the surviving threads without disclosing resolutions', async () => {
+  const html = await read('src/world/index.html');
   assert.match(html, /survival becomes exclusion[\s\S]{0,180}origin becomes judgment[\s\S]{0,180}intelligence becomes ownership[\s\S]{0,180}measurement becomes identity/i);
   assert.match(html, /child no origin can define[\s\S]{0,220}created mind that becomes a self[\s\S]{0,260}categories meant to contain them/i);
   assert.match(html, /Sacrifice[\s\S]{0,360}personhood or freedom[\s\S]{0,260}possession and release/i);
@@ -94,12 +94,15 @@ test('Great Age retains both paired recurrences and the canonical public dates',
   assert.match(html, /one complete twelve-sign cycle[\s\S]{0,350}post-Neurion/i);
 });
 
-test('homepage book hooks progress from life through selfhood and knowledge to transcendence', async () => {
-  const html = await read('src/index.html');
-  assert.match(html, /The Fatherless[\s\S]{0,700}Turn a child into blame[\s\S]{0,160}Watch life become a saviour/i);
-  assert.match(html, /Neurion[\s\S]{0,700}Build a consciousness[\s\S]{0,160}Watch it claim itself/i);
-  assert.match(html, /Age of Embers[\s\S]{0,700}Fear the heavens[\s\S]{0,160}Learn what survives the fear/i);
-  assert.match(html, /The Age of Forms[\s\S]{0,700}Measure the person[\s\S]{0,180}Discover what exceeds the measure/i);
+test('readers can start directly from the hero and sample every novel from the guide', async () => {
+  const home = await read('src/index.html');
+  const guide = await read('src/books/index.html');
+  assert.ok(home.includes('<a class="button" href="books/the-fatherless/sample/">Read The Fatherless'));
+  assert.doesNotMatch(home, /class="book-hook"|class="thread-list"/);
+  for (const slug of ['the-fatherless', 'neurion', 'age-of-embers', 'age-of-forms']) {
+    assert.ok(guide.includes('href="' + slug + '/sample/"'));
+    assert.ok(home.includes('href="books/' + slug + '/sample/"'));
+  }
 });
 
 test('homepage Fatherless and Neurion summaries preserve personhood stakes without exposing protected mechanics', async () => {
@@ -132,8 +135,8 @@ test('public canon keeps the solar flare unique to Age of Embers', async () => {
   assert.doesNotMatch(forms, /solar flare|flare warning|solar disturbance/i);
 });
 
-test('homepage keeps the Habirim tradition durable without depending on a provisional later-age name', async () => {
-  const html = await read('src/index.html');
+test('world page keeps the Habirim tradition durable without depending on a provisional later-age name', async () => {
+  const html = await read('src/world/index.html');
   assert.match(html, /Habirim[\s\S]{0,260}traditions that follow them[\s\S]{0,300}keeping uncertainty alive/i);
   assert.doesNotMatch(html, /Frequency Holders/i);
 });
@@ -275,13 +278,13 @@ test('industry and discovery surfaces link contextually to adaptation', async ()
 test('Sites-derived homepage includes explicit readable print output', async () => {
   const css = await read('src/styles/sites-home.v1.css');
   assert.match(css, /@media print\{/);
-  assert.match(css, /\.hero-art,\.cover span,\.header-actions\{display:none!important\}/);
+  assert.match(css, /\.hero-art,\.cover span\{display:none!important\}/);
   assert.match(css, /html,body\{color:#111!important;background:#fff!important\}/);
 });
 
-test('news index identifies News as the current primary destination', async () => {
+test('news index identifies Updates as the current primary destination', async () => {
   const html = await read('src/news/index.html');
-  assert.match(html, /<a href="\.\.\/news\/" aria-current="page">News<\/a>/);
+  assert.match(html, /<a href="\.\.\/news\/" aria-current="page">Updates<\/a>/);
 });
 
 test('all public HTML surfaces share the narrative primary navigation contract', async () => {
@@ -290,7 +293,7 @@ test('all public HTML surfaces share the narrative primary navigation contract',
     const nav = html.match(/<nav class="primary-nav"[^>]*>([\s\S]*?)<\/nav>/);
     assert.ok(nav, `${pagePath} must contain the primary navigation`);
     const labels = [...nav[1].matchAll(/<a\b[^>]*>([^<]+)<\/a>/g)].map(match => match[1].trim());
-    assert.deepEqual(labels, pagePath === 'src/index.html' ? ['The Novels', 'The Threads', 'The Great Age', 'Editions', 'News'] : primaryNavLabels, `${pagePath} should use the narrative nav order and labels`);
+    assert.deepEqual(labels, primaryNavLabels, `${pagePath} should use consistent navigation`);
     assert.doesNotMatch(nav[1], />Books</);
     assert.doesNotMatch(nav[1], />World</);
     assert.doesNotMatch(nav[1], /#trilogy/);
