@@ -67,15 +67,17 @@ test('browser smoke includes beta-editor E2E coverage in the mandatory check gat
 
 test('one-time contribution proposal is inactive and independent of free editorial participation', () => {
   assert.match(html, /Beta reading and editorial feedback are free/);
-  assert.match(html, /Contributions are not open yet/);
-  assert.match(html, /Proposed levels, in USD, paid once/);
-  assert.match(html, /No contribution would grant private manuscript repository access/);
+  assert.doesNotMatch(html, /support-series|github\.com\/sponsors|Proposed levels/);
+  const about = fs.readFileSync('src/about/index.html', 'utf8');
+  assert.match(about, /Contributions are not open yet/);
+  assert.match(about, /Proposed levels, in USD, paid once/);
+  assert.match(about, /No contribution would grant private manuscript repository access/);
   assert.ok(html.indexOf('id="signup-title"') < html.indexOf('id="invited-reader-access"'), 'editorial application should precede troubleshooting');
-  const sponsorLinks = [...html.matchAll(/href="(https:\/\/github\.com\/sponsors[^"]*)"/g)].map(match => match[1]);
+  const sponsorLinks = [...about.matchAll(/href="(https:\/\/github\.com\/sponsors[^"]*)"/g)].map(match => match[1]);
   assert.deepEqual(sponsorLinks, ['https://github.com/sponsors/hackelia-micrantha']);
-  assert.match(html, /Sponsorship there does not purchase books, literary patron benefits, or editorial access/);
-  const literary = html.match(/<section aria-labelledby="support-series">([\s\S]*?)<\/section>/)?.[1];
+  assert.match(about, /Sponsorship there does not purchase books, literary patron benefits, or editorial access/);
+  const literary = about.match(/<section [^>]*aria-labelledby="support-series">([\s\S]*?)<\/section>/)?.[1];
   assert.ok(literary, 'expected separate literary support section');
   assert.doesNotMatch(literary, /<a\b|<form\b|<button\b/);
-  assert.doesNotMatch(html, /paypal\.com\/checkout|checkout\.stripe\.com|buymeacoffee\.com|ko-fi\.com/i);
+  assert.doesNotMatch(about, /paypal\.com\/checkout|checkout\.stripe\.com|buymeacoffee\.com|ko-fi\.com/i);
 });

@@ -25,11 +25,14 @@ for (const v of [
   test(v.name + ' email-intake page is accessible without horizontal overflow', async ({ page }) => {
     await page.setViewportSize(v);
     await page.goto(pageUrl);
-    await expect(page.getByRole('heading', { name: 'Beta editors and early readers.' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Beta readers' })).toBeVisible();
     const link = page.getByRole('link', { name: 'Compose beta-editor application' });
     await link.focus();
     await expect(link).toBeFocused();
     await expect(page.getByRole('link', { name: 'editors@entanglementofages.com' })).toHaveAttribute('href', 'mailto:editors@entanglementofages.com');
+    await expect(page.getByRole('region', { name: /Support the/ })).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+    await page.getByRole('link', { name: 'About', exact: true }).click();
     const openSource = page.getByRole('region', { name: 'Support the open-source tools' });
     const sponsor = openSource.getByRole('link', { name: 'Support Micrantha on GitHub' });
     await expect(sponsor).toBeVisible();
@@ -45,7 +48,7 @@ for (const v of [
 test('home-to-editor route exposes invited-reader instructions without an application', async ({ page }) => {
   const response = await page.goto(new URL('', base).href);
   expect(response?.status()).toBe(200);
-  await page.getByRole('link', { name: /Join the beta editors list/ }).click();
+  await page.getByRole('link', { name: 'Beta Readers', exact: true }).click();
   await expect(page).toHaveURL(pageUrl);
   const invited = page.getByRole('region', { name: 'Already invited to read?' });
   await expect(invited.getByRole('heading', { name: 'Already invited to read?' })).toBeVisible();

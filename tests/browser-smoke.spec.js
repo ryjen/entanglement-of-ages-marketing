@@ -6,6 +6,9 @@ const readerRoutes = [
   '',
   'books/',
   'books/the-fatherless/',
+  'books/neurion/',
+  'books/age-of-embers/',
+  'books/age-of-forms/',
   'world/',
   'about/',
   'news/',
@@ -266,3 +269,20 @@ test('primary navigation destinations resolve inside the deployed base path', as
     expect(response.status(), `${href} should resolve`).toBeLessThan(400);
   }
 });
+
+for (const viewport of viewports) {
+  test(viewport.name + ' reading guide opens all four readable samples', async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto(siteUrl('books/'));
+    const samples = page.getByRole('link', { name: /^Read a sample of / });
+    await expect(samples).toHaveCount(4);
+    for (const link of await samples.all()) {
+      const href = await link.getAttribute('href');
+      await link.click();
+      await expect(page).toHaveURL(siteUrl('books/' + href));
+      await expect(page.locator('h1')).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+      await page.goBack();
+    }
+  });
+}
