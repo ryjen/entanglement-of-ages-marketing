@@ -442,6 +442,31 @@ async function fetchWithRetries(url, options = {}, attempts = 12) {
   throw new SiteError(`failed to fetch deployed URL after retries: ${url}: ${lastError?.message ?? 'unknown error'}`);
 }
 
+// Match each published page to the checked-out revision, including index-only
+// pages that intentionally have no novel copy. Pages previews use the same
+// canonical metadata even when served below a project path.
+async function verifyPage(response, url, route) {
+  if (response.url !== url.href) fail(`unexpected deployed route: ${url} resolved to ${response.url}`);
+  const body = await response.text();
+  if (!/(?:<!doctype html>|<html[ >])/i.test(body)) fail(`deployed route is not HTML: ${url}`);
+  const head = body.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] ?? '';
+  const links = [...head.matchAll(/<link\b([^>]*)>/gi)]
+    .map(match => parseAttributes(match[1]))
+    .filter(attrs => attrs.get('rel') === 'canonical');
+  if (links.length !== 1 || links[0].get('href') !== `https://entanglementofages.com/${route}`) {
+    fail(`deployed route has missing or incorrect canonical URL: ${url}`);
+  }
+  const source = fs.readFileSync(new URL(`../src/${route}index.html`, import.meta.url), 'utf8');
+  const title = html => html.match(/<title>([^<]+)<\/title>/i)?.[1];
+  const expected = title(source);
+  if (!expected?.includes('Entanglement of Ages') || title(head) !== expected) {
+    fail(`deployed route has missing or incorrect page title: ${url}`);
+  }
+  if (!route && !body.toLowerCase().includes('the fatherless')) {
+    fail(`deployed homepage is missing the first novel: ${url}`);
+  }
+}
+
 export async function verifyOrigin(rawUrl) {
   const baseUrl = new URL(rawUrl);
   if (baseUrl.protocol !== 'https:') fail(`site base URL must use HTTPS: ${rawUrl}`);
@@ -449,9 +474,7 @@ export async function verifyOrigin(rawUrl) {
   for (const route of ['', 'books/', 'characters/', 'world/', 'news/', 'about/']) {
     const url = new URL(route, base);
     const response = await fetchWithRetries(url, { headers: BROWSER_HEADERS, redirect: 'follow' });
-    const body = await response.text();
-    if (!/(?:<!doctype html>|<html[ >])/i.test(body)) fail(`deployed route is not HTML: ${url}`);
-    if (!body.toLowerCase().includes('the fatherless')) fail(`deployed route is missing the public-site identity marker: ${url}`);
+    await verifyPage(response, url, route);
   }
   const css = await (await fetchWithRetries(new URL('styles/base.v1.css', base), { headers: BROWSER_HEADERS, redirect: 'follow' })).text();
   if (!css.includes('--text:')) fail('deployed base stylesheet is missing expected visual tokens');
@@ -467,9 +490,8 @@ export async function verifyCloudflare(rawUrl) {
   const home = await fetchWithRetries(base, { headers: BROWSER_HEADERS, redirect: 'follow' }, 3);
   const homeUrl = new URL(home.url);
   if (homeUrl.protocol !== 'https:' || homeUrl.host !== host) fail(`Cloudflare HTTPS response escaped the canonical host: ${home.url}`);
-  const homeBody = await home.text();
-  if (!homeBody.toLowerCase().includes('the fatherless')) fail(`Cloudflare HTTPS response is missing the public-site identity marker: ${base.href}`);
-  if (!home.headers.get('cf-ray')) fail(`Cloudflare proxy header cf-ray is missing for ${base.href}`);
+  await verifyPage(home, base, '');
+  if (!home.headers.get('cf-ray')) fail(`Cloudflare proxy header cf-ray is missing for ${base.href} (check DNS proxy status before firewall rules)`);
 
   const httpUrl = `http://${host}/`;
   const httpResponse = await fetch(httpUrl, { headers: BROWSER_HEADERS, redirect: 'manual', signal: AbortSignal.timeout(30_000) });
