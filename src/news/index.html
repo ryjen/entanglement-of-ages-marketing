@@ -37,18 +37,18 @@
     <section class="editorial-section" aria-labelledby="updates-title">
       <p class="eyebrow">Release updates</p>
       <h2 id="updates-title">Get the public updates by email</h2>
-      <p>Join for publication, excerpt, and release updates. This list does not imply that a preorder, publication date, or commercial edition exists.</p>
+      <p id="newsletter-disclosure-news" class="notice">By joining, you agree to receive occasional publication, excerpt and release updates from Ryan Jennings. Your email goes directly to Buttondown to manage your subscription. See <a href="https://buttondown.com/legal/privacy">Buttondown’s privacy policy</a> and <a href="../press/#contact-title">publisher contact details</a>. Follow any confirmation instructions you receive. You can unsubscribe at any time.</p>
+      <p>This list does not imply that a preorder, publication date, or commercial edition exists.</p>
       <form action="https://buttondown.com/api/emails/embed-subscribe/entanglement-of-ages" method="post">
         <label for="newsletter-email-news"><strong>Email address</strong></label>
         <div class="actions">
-          <input class="button button--quiet" id="newsletter-email-news" type="email" name="email" autocomplete="email" required size="28">
+          <input class="button button--quiet" id="newsletter-email-news" aria-describedby="newsletter-disclosure-news" type="email" name="email" autocomplete="email" required size="28">
           <button class="button" type="submit">Join the newsletter</button>
         </div>
         <input type="hidden" name="embed" value="1">
         <input type="hidden" name="tag" value="source-news">
       </form>
       <div class="actions"><a class="button button--quiet" href="../feed.xml">Use Atom instead</a></div>
-      <p class="notice">Your email goes directly to Buttondown. Confirmation may be required, and every newsletter includes an unsubscribe option.</p>
     </section>
     <section class="editorial-section" aria-labelledby="latest-title">
       <p class="eyebrow">Latest</p>
