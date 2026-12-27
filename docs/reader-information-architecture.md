@@ -1,25 +1,25 @@
 # Reader information architecture
 
-This document records the public information-architecture target without importing private canon or unpublished story material. It describes routes, reader journeys, and content slots only. Where a proposed destination or navigation pattern differs from the currently published site, deployable `src/` and the public manifest take precedence; this document does not authorize publishing an unimplemented route or private story copy. Story copy enters this repository through the controlled public-release process.
+This document records the current public information architecture without importing private canon or unpublished story material. It describes routes, reader journeys, and content slots only. Deployable `src/` and the public manifest are authoritative; this document does not authorize new routes or private story copy. Story copy enters this repository through the controlled public-release process.
 
 ## Primary navigation
 
-Primary navigation is limited to six destinations:
+Primary navigation is limited to the six current destinations, in this order:
 
-1. Home — `/`
-2. Books — `/books/`
-3. Characters — `/characters/`
-4. World — `/world/`
-5. News — `/news/`
-6. About — `/about/`
+1. Novels — `/#books`
+2. The Great Age — `/#ages`
+3. Updates — `/news/`
+4. About — `/about/`
+5. Beta Readers — `/beta/editors/`
+6. Follow — `/#join`
 
-Secondary destinations such as press, contact, FAQ, feeds, Great Ages, repository information, and accessibility statements must remain contextual or utility navigation unless later usability evidence justifies promotion.
+The brand links to `/` separately. Use the same labels and destinations on nested pages, with appropriate relative links. Reading guide (`/books/`), world (`/world/`), press, adaptation, support and repository links are contextual or utility navigation. Public character-profile curation and restoring Characters navigation are not planned (#63); the existing `/characters/` noindex placeholder stays outside primary navigation and the sitemap.
 
 ## Audience pathways
 
 ### Reader
 
-`Home → Books → selected book → Characters / World → approved excerpt or update`
+`Home → Novels or reading guide → selected book → approved sample, World or Updates`
 
 The reader journey should establish what the four-book series is, where each volume sits, and what public material is available without requiring development knowledge or revealing later-book resolutions.
 
@@ -31,9 +31,15 @@ Press and adaptation material are secondary to the reader experience and must co
 
 ### Returning reader
 
-`Home → News → release/update item → relevant book or public resource`
+`Home → Updates → release/update item → relevant book or public resource`
 
-News should use durable permalinks and publication dates so returning visitors can distinguish current information from evergreen material.
+Updates should use durable permalinks and publication dates so returning visitors can distinguish current information from evergreen material.
+
+### Beta reader
+
+`Home → Beta Readers → application information`
+
+The public application route is `/beta/editors/`. The noindex `/beta/review/` route remains outside primary navigation and the public sitemap. Follow leads to the homepage newsletter section.
 
 ### Contributor
 
@@ -43,26 +49,29 @@ Repository implementation details must never be required to understand the books
 
 ## Sitemap and stable URLs
 
+Current indexable canonical routes (as listed in `src/sitemap.xml`):
+
 ```text
 /
-/books/
-/books/the-fatherless/
-/books/neurion/
-/books/age-of-embers/
-/books/age-of-forms/
-/characters/
-/characters/{public-slug}/
-/world/
-/world/great-ages/
-/world/{public-slug}/
-/news/
-/news/{yyyy}/{public-slug}/
 /about/
-/about/faq/
 /adaptation/
+/books/
+/beta/editors/
+/books/age-of-embers/
+/books/neurion/
+/books/the-fatherless/
+/books/age-of-forms/
+/news/
+/news/2026-08-08-public-trilogy-site/
 /press/
-/contact/
+/world/
+/books/the-fatherless/sample/
+/books/neurion/sample/
+/books/age-of-embers/sample/
+/books/age-of-forms/sample/
 ```
+
+The existing `/characters/` and `/beta/review/` routes are intentionally excluded from the sitemap. Homepage fragment destinations are not standalone canonical URLs.
 
 The four title-based book URLs above are the current approved canonical routes. Retired relative-era compatibility paths are not deployable routes. Reader order is The Fatherless → Neurion → Age of Embers → The Age of Forms; chronological order is distinct.
 
@@ -98,9 +107,9 @@ Public arc copy must not expose:
 
 A useful rule is **publish the question, keep the answer and machinery private**. Arc copy belongs at `premise` spoiler tier unless a more permissive artifact has been explicitly approved.
 
-## Great Ages
+## The Great Age
 
-Great Ages belong under `/world/great-ages/`, not primary navigation. The page may contain only explicitly approved public interpretation. Symbolic, religious, astrological, historical, or scientific explanations must remain suggestive rather than presented as authoritative canon unless a specific public artifact has been approved for that claim.
+The Great Age primary destination is the homepage section `/#ages`; `/world/` provides contextual exploration. Both may contain only explicitly approved public interpretation. Symbolic, religious, astrological, historical, or scientific explanations must remain suggestive rather than presented as authoritative canon unless a specific public artifact has been approved for that claim.
 
 ## Page composition
 
@@ -111,7 +120,7 @@ Recommended book-page order:
 1. title and approved one-line positioning;
 2. approved summary/premise;
 3. publication status or release information;
-4. approved characters/world links;
+4. approved contextual world links;
 5. approved excerpt or quotation when available;
 6. related news.
 
@@ -132,5 +141,5 @@ Recommended book-page order:
 - no ellipsis-based truncation for primary mobile navigation labels;
 - touch targets and text sizing must meet the accessibility work defined by the visual-design issue;
 - meaningful document titles and one primary heading per page;
-- breadcrumb structure for nested book, character, world, and news pages;
+- clear contextual navigation for nested book, sample, and news pages;
 - static HTML must expose the complete information hierarchy before enhancement.
