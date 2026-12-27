@@ -252,6 +252,13 @@ test('newsletter signup posts directly to the Entanglement of Ages Buttondown li
     assert.match(html, /<label[^>]+for="newsletter-email-[^"]+"/i);
     assert.match(html, /<input[^>]+type="email"[^>]+name="email"[^>]+autocomplete="email"[^>]+required/i);
     assert.match(html, /<input[^>]+type="hidden"[^>]+name="embed"[^>]+value="1"/i);
+    const surface = pagePath === 'src/index.html' ? 'home' : 'news';
+    assert.match(html, new RegExp('aria-describedby="newsletter-disclosure-' + surface + '"'));
+    const disclosure = html.match(new RegExp('<p id="newsletter-disclosure-' + surface + '"[^>]*>([\\s\\S]*?)</p>'))?.[1] ?? '';
+    assert.match(disclosure, /By joining, you agree to receive occasional publication, excerpt and release updates from Ryan Jennings/);
+    assert.match(disclosure, /https:\/\/buttondown\.com\/legal\/privacy/);
+    assert.match(disclosure, /press\/#contact-title/);
+    assert.match(disclosure, /You can unsubscribe at any time/);
   }
 
   const surfaces = await Promise.all([

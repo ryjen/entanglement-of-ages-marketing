@@ -167,6 +167,17 @@ for (const viewport of viewports) {
       expect(await navLinks.count()).toBeGreaterThanOrEqual(5);
       await expect(navLinks.filter({ hasText: 'Characters' })).toHaveCount(0);
 
+      if (route === '' || route === 'news/') {
+        const email = page.getByRole('textbox', { name: 'Email address' });
+        await expect(email).toBeVisible();
+        await expect(email).toHaveAccessibleDescription(/By joining, you agree to receive occasional publication, excerpt and release updates from Ryan Jennings/);
+        await expect(page.getByRole('link', { name: 'Buttondown’s privacy policy' })).toHaveAttribute('href', 'https://buttondown.com/legal/privacy');
+        await expect(page.getByRole('link', { name: 'publisher contact details' })).toHaveAttribute('href', /press\/#contact-title$/);
+        await email.fill('not-an-email');
+        expect(await email.evaluate(element => element.validity.typeMismatch)).toBeTruthy();
+        await email.fill('');
+      }
+
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow).toBeLessThanOrEqual(1);
 
